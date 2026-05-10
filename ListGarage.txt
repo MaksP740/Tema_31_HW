@@ -1,0 +1,30 @@
+Car
+BMW X5i
+DKJBPOBEJPROBJEPROB
+Silver
+320
+2025
+Sedan
+29000
+Bicycle
+BMX Track X
+Blue/Red
+2800
+2024
+Aluminium
+16
+Lorry
+Volvo FH
+Green
+RKGJEIKGPIERGJOEWRG
+130000
+2026
+32
+Car
+Фольцваген Пассат Б7
+DFHODIFHOD8765JFGKJS
+Білий
+260
+2012
+Універсал
+12000
