@@ -12,8 +12,6 @@ Garage::Garage() {
         string type = "";
 
         while (getline(file, type)) {
-
-            getline(file, type);
             if (type.empty()) continue;
             else if (type == "Car") {
                 p = new Car();
@@ -47,14 +45,19 @@ Garage::~Garage() {
 }
 
 void Garage::showGarage() {
+
     cout << "===================================" << endl;
     cout << "              ГАРАЖ               \n";
     cout << "===================================" << endl;
 
+    if (Garages.empty()) {
+        cout << "Гараж порожній" << endl;
+    }
+
     for (auto v : Garages) {
         v->showVehicle();
-        cout << "-------------------------------" << endl;
     }
+
 }
 
 void Garage::addGarage(Vehicle *obj) {
@@ -62,6 +65,14 @@ void Garage::addGarage(Vehicle *obj) {
         Garages.push_back(obj);
     }
 }
+
+void Garage::sortYear() {
+
+    sort(Garages.begin(), Garages.end(), [](Vehicle* a, Vehicle* b) {
+        return a->getYearRelease() > b->getYearRelease();
+    });
+}
+
 void Garage::removeVehicle(string VIN) {
     for (auto it = Garages.begin(); it != Garages.end(); ++it) {
         if ((*it)->getVIN() == VIN) {
@@ -76,13 +87,69 @@ void Garage::removeVehicle(string VIN) {
 }
 
 void Garage::searchType(string bodyType) {
+    bool found = false;
+
+    for (auto v : Garages) {
+        if (v->type() == bodyType) {
+            v->showVehicle();
+            cout << "---------------------------------" << endl;
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "Транспорт такого типу не знайдено!" << endl;
+    }
 }
 
 void Garage::searchVin(string VIN) {
+    bool found = false;
+
+    for (int i = 0; i < Garages.size(); i++) {
+
+        if (Garages[i]->getVIN() == VIN) {
+            Garages[i]->showVehicle();
+            cout << "------------------------------------\n";
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "Автомобіль не знайдено!\n";
 }
 
 void Garage::searchTypeSpeed(string bodyType, int maxSpeed) {
+    bool found = false;
+
+    for (auto v : Garages) {
+
+        if (v->type() == bodyType && v->getMaxSpeed() >= maxSpeed)
+        {
+            v->showVehicle();
+            cout << "-----------------\n";
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "Автомобіль не знайдено!\n";
 }
 
 void Garage::editVehicle(string VIN, string color, int price) {
+    bool found = false;
+
+    for (auto v : Garages) {
+        if (v->getVIN() == VIN) {
+            v->setColor(color);
+            v->setPrice(price);
+
+            cout << "Транспорт успішно оновлено!\n";
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cout << "Транспорт з таким VIN не знайдено!\n";
+    }
 }

@@ -7,7 +7,6 @@ using namespace std;
 
 class Car : public Vehicle {
 protected:
-    int maxSpeed;
     string bodyType;
 public:
     Car();

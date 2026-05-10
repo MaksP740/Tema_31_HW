@@ -1,6 +1,7 @@
 #pragma once
 #include "Car.h"
 #include "Bicycle.h"
+#include "Vehicle.h"
 #include "Lorry.h"
 #include <vector>
 #include <algorithm>
@@ -13,6 +14,7 @@ public:
 
     void showGarage();
     void addGarage(Vehicle* obj);
+    void sortYear();
     void removeVehicle(string VIN);
     void searchType(string bodyType);
     void searchVin(string VIN);

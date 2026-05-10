@@ -9,8 +9,8 @@ Bicycle::Bicycle() {
     wheelDiameter = 0;
 }
 
-Bicycle::Bicycle(string Name, string Color, int Price, int YearRelease, int WheelDiameter, string frameMaterial, string VIN)
-    :Vehicle(Name, Color, Price, YearRelease, VIN){
+Bicycle::Bicycle(string Name, string Color, int Price, int YearRelease, int WheelDiameter, string frameMaterial)
+    :Vehicle(Name, Color, Price, YearRelease, VIN, maxSpeed){
     this->wheelDiameter = WheelDiameter;
     this->frameMaterial = frameMaterial;
 }
@@ -33,14 +33,14 @@ string Bicycle::getFrameMaterial() const {
 
 void Bicycle::showVehicle() const {
     cout << "===================================" << endl;
-    cout << "           Велосипед              " << endl;
+    cout << "           Велосопед              " << endl;
     cout << "===================================" << endl;
 
     cout << "Назва:         " << name << endl;
     cout << "Колір:         " << color << endl;
     cout << "Рік випуску:   " << yearRelease << endl;
     cout << "Матеріал рами: " << frameMaterial << endl;
-    cout << "Діаметр коліс: " << wheelDiameter << "\"" << endl;
+    cout << "Діаметр коліс: " << wheelDiameter << endl;
     cout << "Ціна:          " << price << " $" << endl;
 }
 
@@ -56,17 +56,16 @@ void Bicycle::save(ofstream &file) const {
     file << yearRelease << endl;
     file << frameMaterial << endl;
     file << wheelDiameter << endl;
-    file << VIN << endl;
 }
 
 void Bicycle::load(ifstream &file) {
-    getline(file,name);
-    getline(file,color);
-    getline(file,VIN);
+    getline(file, name);
+    getline(file, color);
     file >> price;
     file >> yearRelease;
+    file.ignore();
+    getline(file, frameMaterial);
     file >> wheelDiameter;
-    getline(file,frameMaterial);
 }
 
 string Bicycle::type() const {

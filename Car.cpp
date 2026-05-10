@@ -11,7 +11,7 @@ Car::Car() {
 }
 
 Car::Car(string Name, string Color, int Price, int YearRelease, int maxSpeed, string bodyType, string VIN)
-    : Vehicle(Name, Color, Price, YearRelease, VIN) {
+    : Vehicle(Name, Color, Price, YearRelease, VIN, maxSpeed) {
     this->VIN = VIN;
     this->maxSpeed = maxSpeed;
     this->bodyType = bodyType;
@@ -72,12 +72,13 @@ void Car::save(ofstream &file) const {
 }
 
 void Car::load(ifstream &file) {
-    getline(file,name);
-    getline(file,VIN);
-    getline(file,color);
+    getline(file, name);
+    getline(file, VIN);
+    getline(file, color);
     file >> maxSpeed;
     file >> yearRelease;
-    getline(file,bodyType);
+    file.ignore();
+    getline(file, bodyType);
     file >> price;
 }
 

@@ -19,9 +19,10 @@ int main() {
         cout << " 1. Додати транспорт\n";
         cout << " 2. Показати всі транспортні засоби\n";
         cout << " 3. Пошук по VIN\n";
-        cout << " 4. Пошук по типу\n";
-        cout << " 5. Редагувати транспорт\n";
-        cout << " 6. Видалити транспорт\n";
+        cout << " 4. Пошук по типу та швидкості\n";
+        cout << " 5. Сортувати по року випуску\n";
+        cout << " 6. Редагувати транспорт\n";
+        cout << " 7. Видалити транспорт\n";
         cout << " 0. Вихід\n";
         cout << "====================================\n";
         cout << "Ваш вибір: ";
@@ -43,18 +44,20 @@ int main() {
             string name, color, bodyType, VIN;
             int price, yearRelease;
 
-            cout << "Назва: ";
-            cin >> name;
-
             cin.ignore();
+            cout << "Назва: ";
+            getline(cin, name);
+
             cout << "Колір: ";
-            cin >> color;
+            getline(cin, color);
+
 
             cout << "Ціна: ";
             cin >> price;
 
             cout << "Рік випуску: ";
             cin >> yearRelease;
+
 
             if (type == 1) {
                 int maxSpeed;
@@ -64,7 +67,11 @@ int main() {
                 cout << "VIN: ";
                 cin >> VIN;
 
-                garage.addGarage(new Car(name, color, price, yearRelease, maxSpeed, "Car", VIN));
+                cin.ignore();
+                cout << "Тип кузова: ";
+                getline(cin, bodyType);
+
+                garage.addGarage(new Car(name, color, price, yearRelease, maxSpeed, bodyType, VIN));
             }
 
             else if (type == 2) {
@@ -77,7 +84,7 @@ int main() {
                 cout << "Діаметр коліс: ";
                 cin >> wheel;
 
-                garage.addGarage(new Bicycle(name, color, price, yearRelease, wheel, material, VIN));
+                garage.addGarage(new Bicycle(name, color, price, yearRelease, wheel, material));
             }
 
             else if (type == 3) {
@@ -111,21 +118,34 @@ int main() {
 
         case 4: {
             string type;
+            int maxSpeed;
             cout << "Введіть тип (Car/Bicycle/Lorry): ";
-            cin >> type;
-            garage.searchType(type);
+            cin.ignore();
+            getline(cin, type);
+            cout << "Введіть швидкіть авто: ";
+            cin >> maxSpeed;
+
+            garage.searchTypeSpeed(type, maxSpeed);
             break;
         }
 
         case 5: {
+            garage.sortYear();
+            cout << "Відсортовано за роком випуску!\n";
+            garage.showGarage();
+            break;
+        }
+
+        case 6: {
             string vin, color;
             int price;
 
             cout << "VIN: ";
             cin >> vin;
 
+            cin.ignore();
             cout << "Новий колір: ";
-            cin >> color;
+            getline(cin, color);
 
             cout << "Нова ціна: ";
             cin >> price;
@@ -134,7 +154,7 @@ int main() {
             break;
         }
 
-        case 6: {
+        case 7: {
             string vin;
             cout << "VIN для видалення: ";
             cin >> vin;

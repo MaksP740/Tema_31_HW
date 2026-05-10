@@ -12,9 +12,10 @@ protected:
     int price;
     int yearRelease;
     string VIN;
+    int maxSpeed;
 public:
     Vehicle();
-    Vehicle(string Name, string Color, int Price, int YearRelease, string VIN);
+    Vehicle(string Name, string Color, int Price, int YearRelease, string VIN, int MaxSpeed);
     virtual ~Vehicle();
 
     void setName(string Name);
@@ -22,12 +23,14 @@ public:
     void setPrice(int Price);
     void setYearRelease(int YearRelease);
     void setVIN(string VIN);
+    void setMaxSpeed(int MaxSpeed);
 
     string getName() const;
     string getColor() const;
     int getPrice() const;
     int getYearRelease() const;
     string getVIN() const;
+    int getMaxSpeed() const;
 
     virtual void showVehicle() const = 0;
     virtual bool check() const = 0;

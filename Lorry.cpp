@@ -9,7 +9,7 @@ Lorry::Lorry() {
 }
 
 Lorry::Lorry(string Name, string Color, int Price, int YearRelease, int loadCapacity, string VIN)
-    :Vehicle(Name, Color, Price, YearRelease, VIN) {
+    :Vehicle(Name, Color, Price, YearRelease, VIN, maxSpeed) {
 
     this->loadCapacity = loadCapacity;
 }
@@ -24,9 +24,8 @@ int Lorry::getloadCapacity() const {
 
 void Lorry::showVehicle() const {
     cout << "===================================" << endl;
-    cout << "              Вантажівка          " << endl;
+    cout << "          Вантажівка               " << endl;
     cout << "===================================" << endl;
-
     cout << "Назва:              " << name << endl;
     cout << "Колір:              " << color << endl;
     cout << "VIN:                " << VIN << endl;

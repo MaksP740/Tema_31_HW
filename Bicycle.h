@@ -11,7 +11,7 @@ protected:
     int wheelDiameter;
 public:
     Bicycle();
-    Bicycle(string Name, string Color, int Price, int YearRelease, int WheelDiameter, string frameMaterial, string VIN);
+    Bicycle(string Name, string Color, int Price, int YearRelease, int WheelDiameter, string frameMaterial);
 
     void setWheelDiameter(int newWheelDiameter);
     void setFrameMaterial(string frameMaterial);
